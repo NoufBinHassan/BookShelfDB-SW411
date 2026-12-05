@@ -150,6 +150,7 @@ def loadDatabase():
     with open(file, "r", encoding="utf-8") as f:
         data = json.load(f)
 
+    saveStateSnapshot()  # CR-1
     conn = sqlite3.connect("books.db")
     cur = conn.cursor()
 
@@ -250,6 +251,7 @@ refresh()
 # ---------------- ACTIONS ----------------
 
 def add():
+    saveStateSnapshot()  # CR-1: remember the list before the change
     addBook(
         nameEntry.get(),
         authorEntry.get(),
@@ -263,6 +265,7 @@ def add():
 def deleteSelected():
     row = getSelected()
     if row:
+        saveStateSnapshot()  # CR-1
         deleteBook(row[0])
         refresh()
 
@@ -270,6 +273,7 @@ def deleteSelected():
 def editBook():
     row = getSelected()
     if row:
+        saveStateSnapshot()  # CR-1
         updateBook(
             row[0],
             nameEntry.get(),
@@ -284,6 +288,7 @@ def editBook():
 def toggleFav():
     row = getSelected()
     if row:
+        saveStateSnapshot()  # CR-1
         toggleFavorite(row[0])
         refresh()
 
@@ -291,6 +296,7 @@ def toggleFav():
 def editStatus():
     row = getSelected()
     if row:
+        saveStateSnapshot()  # CR-1
         updateStatus(row[0], statusVar.get())
         refresh()
 
@@ -319,6 +325,7 @@ def resetDatabase():
     if not confirm:
         return
 
+    saveStateSnapshot()  # CR-1
     conn = sqlite3.connect("books.db")
     cur = conn.cursor()
 
