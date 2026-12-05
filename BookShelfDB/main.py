@@ -82,6 +82,9 @@ def applyTheme():
         rowheight=25
     )
 
+    style.configure("TButton", background=bg, foreground=fg)  # CR-2
+    style.map("TButton", background=[("active", tableBg)])
+
     style.configure(
         "Treeview.Heading",
         background=bg,
@@ -308,13 +311,15 @@ def editStatus():
 
 
 # ---------------- BUTTONS ----------------
+# CR-2: ttk buttons instead of tk buttons. On macOS, tk.Button ignores
+# background colours, so dark mode left the buttons light.
 
-tk.Button(mainFrame, text="Add", command=add).grid(row=6, column=0)
-tk.Button(mainFrame, text="Delete", command=deleteSelected).grid(row=6, column=1)
-tk.Button(mainFrame, text="Edit", command=editBook).grid(row=6, column=2)
-tk.Button(mainFrame, text="Fav", command=toggleFav).grid(row=6, column=3)
-tk.Button(mainFrame, text="Status", command=editStatus).grid(row=7, column=0)
-tk.Button(mainFrame, text="Dark", command=toggleDark).grid(row=7, column=1)
+ttk.Button(mainFrame, text="Add", command=add).grid(row=6, column=0)
+ttk.Button(mainFrame, text="Delete", command=deleteSelected).grid(row=6, column=1)
+ttk.Button(mainFrame, text="Edit", command=editBook).grid(row=6, column=2)
+ttk.Button(mainFrame, text="Fav", command=toggleFav).grid(row=6, column=3)
+ttk.Button(mainFrame, text="Status", command=editStatus).grid(row=7, column=0)
+ttk.Button(mainFrame, text="Dark", command=toggleDark).grid(row=7, column=1)
 
 
 # ---------------- SHORTCUTS ----------------
