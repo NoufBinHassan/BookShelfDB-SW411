@@ -23,9 +23,7 @@ window.geometry("900x600")
 # ---------------- STATE ----------------
 
 darkMode = False
-currentSort = "id"
-sortDirection = {}
-history = []
+history = []  # snapshots of the book list, used by Undo (max 20)
 
 
 # ---------------- HELPERS ----------------
@@ -33,7 +31,7 @@ history = []
 def safeFloat(v):
     try:
         return float(v)
-    except:
+    except ValueError:  # CR-4: catch only the error we expect
         return 0.0
 
 
