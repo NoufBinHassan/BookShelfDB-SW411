@@ -3,6 +3,12 @@ from tkinter import ttk, messagebox, filedialog
 import csv
 import json
 import sqlite3
+import sys
+
+# CR-2: macOS uses the Command key for shortcuts, Windows/Linux use Control.
+IS_MAC = sys.platform == "darwin"
+MOD_KEY = "Command" if IS_MAC else "Control"
+MOD_LABEL = "Cmd" if IS_MAC else "Ctrl"
 
 from db import DB_PATH, addBook, getBooks, deleteBook, updateStatus, toggleFavorite, updateBook
 
@@ -96,7 +102,7 @@ titleLabel.pack(pady=10)
 
 shortcutLabel = tk.Label(
     window,
-    text="Ctrl+Z Undo | Ctrl+D Dark Mode | File Menu for Save/Load"
+    text=f"{MOD_LABEL}+Z Undo | {MOD_LABEL}+D Dark Mode | File Menu for Save/Load"
 )
 shortcutLabel.pack()
 
@@ -174,7 +180,7 @@ fileMenu.add_command(label="Load Backup", command=loadDatabase)
 fileMenu.add_separator()
 fileMenu.add_command(label="Exit", command=window.destroy)
 
-editMenu.add_command(label="Undo", command=lambda: undo())
+editMenu.add_command(label="Undo", command=lambda: undo(), accelerator=f"{MOD_LABEL}+Z")
 
 
 # ---------------- MAIN FRAME ----------------
@@ -313,8 +319,8 @@ tk.Button(mainFrame, text="Dark", command=toggleDark).grid(row=7, column=1)
 
 # ---------------- SHORTCUTS ----------------
 
-window.bind("<Control-z>", lambda e: undo())
-window.bind("<Control-d>", lambda e: toggleDark())
+window.bind(f"<{MOD_KEY}-z>", lambda e: undo())
+window.bind(f"<{MOD_KEY}-d>", lambda e: toggleDark())
 
 def resetDatabase():
     confirm = messagebox.askyesno(
