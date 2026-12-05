@@ -2,7 +2,6 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import csv
 import json
-import sqlite3
 import sys
 
 # CR-2: macOS uses the Command key for shortcuts, Windows/Linux use Control.
@@ -10,7 +9,8 @@ IS_MAC = sys.platform == "darwin"
 MOD_KEY = "Command" if IS_MAC else "Control"
 MOD_LABEL = "Cmd" if IS_MAC else "Ctrl"
 
-from db import DB_PATH, addBook, getBooks, deleteBook, updateStatus, toggleFavorite, updateBook
+from db import (addBook, getBooks, deleteBook, updateStatus, toggleFavorite,
+                updateBook, deleteAllBooks, replaceAllBooks)
 
 
 # ---------------- WINDOW ----------------
@@ -160,18 +160,7 @@ def loadDatabase():
         data = json.load(f)
 
     saveStateSnapshot()  # CR-1
-    conn = sqlite3.connect(DB_PATH)  # CR-1: same file as db.py
-    cur = conn.cursor()
-
-    cur.execute("DELETE FROM books")
-
-    for b in data:
-        cur.execute("""
-        INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, b)
-
-    conn.commit()
-    conn.close()
+    replaceAllBooks(data)  # CR-4: db.py does the SQL
 
     refresh()
     messagebox.showinfo("Load", "Backup loaded")
@@ -355,13 +344,7 @@ def resetDatabase():
         return
 
     saveStateSnapshot()  # CR-1
-    conn = sqlite3.connect(DB_PATH)  # CR-1: same file as db.py
-    cur = conn.cursor()
-
-    cur.execute("DELETE FROM books")
-
-    conn.commit()
-    conn.close()
+    deleteAllBooks()  # CR-4: db.py does the SQL
 
     refresh()
 
@@ -374,17 +357,7 @@ def undo():
         return
 
     last = history.pop()
-
-    conn = sqlite3.connect(DB_PATH)  # CR-1: same file as db.py
-    cur = conn.cursor()
-
-    cur.execute("DELETE FROM books")
-
-    for b in last:
-        cur.execute("INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?)", b)
-
-    conn.commit()
-    conn.close()
+    replaceAllBooks(last)  # CR-4: db.py does the SQL
     refresh()
 
 
