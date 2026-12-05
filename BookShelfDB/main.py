@@ -256,6 +256,9 @@ def refresh():
 
 refresh()
 
+# CR-3: filter the table while the user types in the Search box
+searchEntry.bind("<KeyRelease>", lambda e: refresh())
+
 
 # ---------------- ACTIONS ----------------
 
