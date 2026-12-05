@@ -14,7 +14,7 @@ A simple desktop application to manage and track books, built with Python, Tkint
 > **SW 411 – Software Maintenance and Evolution (PNU, 2026).**
 > This repository is a maintained version of the open-source project
 > [laruellemarius/book-manager-desktop](https://github.com/laruellemarius/book-manager-desktop) (MIT licence).
-> Team: Nouf, Ghalia, Ajwan and Lujain.
+> Team: Nouf, Ghaleh, Ajwan and Lujain.
 
 ## Features
 - Add, edit and delete books (name, author, genre, status, price)
