@@ -256,6 +256,24 @@ def refresh():
 
 refresh()
 
+# CR-3: filter the table while the user types in the Search box
+searchEntry.bind("<KeyRelease>", lambda e: refresh())
+
+
+# CR-3: when a book is selected, copy its values into the form so it can be edited
+def fillForm(event=None):
+    row = getSelected()
+    if not row:
+        return
+    for entry, value in ((nameEntry, row[1]), (authorEntry, row[2]),
+                         (genreEntry, row[3]), (priceEntry, row[5])):
+        entry.delete(0, "end")
+        entry.insert(0, value)
+    statusVar.set(row[4])
+
+
+table.bind("<<TreeviewSelect>>", fillForm)
+
 
 # ---------------- ACTIONS ----------------
 
