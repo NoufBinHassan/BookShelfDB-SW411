@@ -4,7 +4,7 @@ import csv
 import json
 import sqlite3
 
-from db import addBook, getBooks, deleteBook, updateStatus, toggleFavorite, updateBook
+from db import DB_PATH, addBook, getBooks, deleteBook, updateStatus, toggleFavorite, updateBook
 
 
 # ---------------- WINDOW ----------------
@@ -151,7 +151,7 @@ def loadDatabase():
         data = json.load(f)
 
     saveStateSnapshot()  # CR-1
-    conn = sqlite3.connect("books.db")
+    conn = sqlite3.connect(DB_PATH)  # CR-1: same file as db.py
     cur = conn.cursor()
 
     cur.execute("DELETE FROM books")
@@ -326,7 +326,7 @@ def resetDatabase():
         return
 
     saveStateSnapshot()  # CR-1
-    conn = sqlite3.connect("books.db")
+    conn = sqlite3.connect(DB_PATH)  # CR-1: same file as db.py
     cur = conn.cursor()
 
     cur.execute("DELETE FROM books")
@@ -346,7 +346,7 @@ def undo():
 
     last = history.pop()
 
-    conn = sqlite3.connect("books.db")
+    conn = sqlite3.connect(DB_PATH)  # CR-1: same file as db.py
     cur = conn.cursor()
 
     cur.execute("DELETE FROM books")
